@@ -5,7 +5,7 @@ FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0
 
 WORKDIR /app
 # renovate: datasource=github-releases packageName=facebook/zstd
-ARG ZSTD_VERSION=1.5.7
+ARG ZSTD_VERSION=1.6.0
 RUN <<EOF
     apk add --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/main \
         "zstd~=${ZSTD_VERSION}"
