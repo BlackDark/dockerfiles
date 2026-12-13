@@ -1,4 +1,4 @@
-FROM blackdark93/dockerfiles-cron-s6:main@sha256:57b4980808d2a96bdd26e6a0ad1a3348e8f40134916da6246b64f6dbb9a48ff1
+FROM blackdark93/dockerfiles-cron-s6:main@sha256:9c713754dbc64eef3f0a7da358d801087d40882fefc5bd15ab6751166392a7ee
 
 LABEL MAINTAINER="blackdark93"
 
