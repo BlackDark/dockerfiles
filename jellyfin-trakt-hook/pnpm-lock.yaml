@@ -24,8 +24,8 @@ importers:
         specifier: 1.12.1
         version: 1.12.1(supports-color@5.5.0)
       trakt.tv:
-        specifier: 8.3.0
-        version: 8.3.0
+        specifier: 8.4.0
+        version: 8.4.0
     devDependencies:
       '@eslint/js':
         specifier: 10.0.1
@@ -2188,8 +2188,8 @@ packages:
     resolution: {integrity: sha512-r0eojU4bI8MnHr8c5bNo7lJDdI2qXlWWJk6a9EAFG7vbhTjElYhBVS3/miuE0uOuoLdb8Mc/rVfsmm6eo5o9GA==}
     hasBin: true
 
-  trakt.tv@8.3.0:
-    resolution: {integrity: sha512-2wHWv1n2zflwd8Ggl5/0fsGPC3HlmcnOZgGVTMdac0mFMDrWJbXBGbA1+Fsbj0JXzaioyo9bIR5h6aKjBeWOlA==}
+  trakt.tv@8.4.0:
+    resolution: {integrity: sha512-TFt9ylNGEl42DXoIDLMgVUF+qCkQyOPeeTPBubk2Jp4FbQR4tQYC0uJ611V2CgHk7YjbyLZbpdiH1Sj1fLRiMw==}
 
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
@@ -4620,7 +4620,7 @@ snapshots:
 
   touch@3.1.1: {}
 
-  trakt.tv@8.3.0:
+  trakt.tv@8.4.0:
     dependencies:
       got: 11.8.6
 
