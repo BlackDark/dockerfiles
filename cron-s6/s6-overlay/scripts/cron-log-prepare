@@ -1,8 +1,4 @@
 #!/bin/sh -e
-# mkdir -p /var/log/cron
-# chown nobody:nogroup /var/log/cron
-# chmod 02755 /var/log/cron
-
 touch /var/log/cron.log
 chown nobody:nogroup /var/log/cron.log
 chmod 02755 /var/log/cron.log
