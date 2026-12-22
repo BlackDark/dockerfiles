@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
-    "lint": "eslint --fix src",
+    "lint": "oxlint --deny-warnings src",
     "test": "jest",
     "build": "node esbuild.js"
   },
@@ -26,12 +26,10 @@
     "trakt.tv": "8.4.0"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
     "esbuild": "0.28.2",
-    "eslint": "10.17.0",
-    "globals": "17.15.0",
     "jest": "30.5.2",
     "nodemon": "3.1.14",
+    "oxlint": "1.97.0",
     "supertest": "7.3.2"
   }
 }
