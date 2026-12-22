@@ -22,7 +22,6 @@ import CloudFlare
 
 
 def my_ip_address():
-    # The service must also answer over IPv6 for AAAA records.
     url = 'https://api.ipify.org'
     try:
         ip_address = requests.get(url).text
