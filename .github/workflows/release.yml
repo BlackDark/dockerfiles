@@ -39,7 +39,6 @@ jobs:
       cf-record-refresh: ${{ steps.filter.outputs.cf-record-refresh }}
       cron-dind: ${{ steps.filter.outputs.cron-dind }}
       cron_s6: ${{ steps.filter.outputs.cron_s6 }}
-      jellyfin-trakt-hook: ${{ steps.filter.outputs.jellyfin-trakt-hook }}
       speedtester: ${{ steps.filter.outputs.speedtester }}
       packages: ${{ steps.packages.outputs.value }}
       lint: ${{ steps.config-filter.outputs.lint }}
@@ -67,8 +66,6 @@ jobs:
               - 'cron-dind/**'
             cron_s6:
               - 'cron-s6/**'
-            jellyfin-trakt-hook:
-              - 'jellyfin-trakt-hook/**'
             speedtester:
               - 'speedtester/**'
             webde-keepalive:
@@ -190,7 +187,6 @@ jobs:
         #   - webde-keepalive
         #   - cf-record-refresh
         #   - cron-dind
-        #   - jellyfin-trakt-hook
     runs-on: ubuntu-latest
     steps:
       # Get the repositery's code
