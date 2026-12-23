@@ -1,6 +1,4 @@
 #!/usr/bin/env python
-"""Cloudflare API code - example"""
-
 import logging
 import os
 import sys
@@ -24,12 +22,6 @@ import CloudFlare
 
 
 def my_ip_address():
-    """Cloudflare API code - example"""
-
-    # This list is adjustable - plus some v6 enabled services are needed
-    # url = 'http://myip.dnsomatic.com'
-    # url = 'http://www.trackip.net/ip'
-    # url = 'http://myexternalip.com/raw'
     url = 'https://api.ipify.org'
     try:
         ip_address = requests.get(url).text
@@ -46,8 +38,6 @@ def my_ip_address():
     return ip_address, ip_address_type
 
 def do_dns_update(cf, zone_name, zone_id, dns_name, ip_address, ip_address_type):
-    """Cloudflare API code - example"""
-
     try:
         params = {'name':dns_name, 'match':'all', 'type':ip_address_type}
         dns_records = cf.zones.dns_records.get(zone_id, params=params)
@@ -90,7 +80,6 @@ def do_dns_update(cf, zone_name, zone_id, dns_name, ip_address, ip_address_type)
         }
         try:
             logging.info('DIGGA PUT')
-            #dns_record = cf.zones.dns_records.put(zone_id, dns_record_id, data=dns_record)
         except CloudFlare.exceptions.CloudFlareAPIError as e:
             exit('/zones.dns_records.put %s - %d %s - api call failed' % (dns_name, e, e))
         logging.info('UPDATED: %s %s -> %s' % (dns_name, old_ip_address, ip_address))
@@ -107,14 +96,11 @@ def do_dns_update(cf, zone_name, zone_id, dns_name, ip_address, ip_address_type)
     }
     try:
         logging.info('DIGGA POST')
-        #dns_record = cf.zones.dns_records.post(zone_id, data=dns_record)
     except CloudFlare.exceptions.CloudFlareAPIError as e:
         exit('/zones.dns_records.post %s - %d %s - api call failed' % (dns_name, e, e))
     logging.info('CREATED: %s %s' % (dns_name, ip_address))
 
 def do_dns_update2(cf, zone_name, zone_id, dns_name, ip_address, ip_address_type):
-    """Cloudflare API code - example"""
-
     try:
         params = {'match':'all', 'type': ip_address_type}
         dns_records = cf.zones.dns_records.get(zone_id, params=params)
@@ -125,12 +111,6 @@ def do_dns_update2(cf, zone_name, zone_id, dns_name, ip_address, ip_address_type
     existing_records_names = [a['name'] for a in filtered_dns_records]
     missing_dns_records = [a for a in DNS_NAMES if a not in existing_records_names]
     
-    # logging.info('FILTERED')
-    # logging.info(filtered_dns_records)
-    # logging.info('EXIST')
-    # logging.info(existing_records_names)
-    # logging.info('MISSING')
-    # logging.info(missing_dns_records)
     
     logging.info('Filtered matching DNS records: ' + str(len(filtered_dns_records)))
     
@@ -174,10 +154,7 @@ def do_dns_update2(cf, zone_name, zone_id, dns_name, ip_address, ip_address_type
 
 
 def main():
-    """Cloudflare API code - example"""
-
     try:
-        #dns_name = sys.argv[1]
         dns_name = DOMAIN
     except IndexError:
         exit('usage: example-update-dynamic-dns.py fqdn-hostname')
@@ -190,7 +167,6 @@ def main():
 
     cf = CloudFlare.CloudFlare()
 
-    # grab the zone identifier
     try:
         params = {'name':zone_name}
         zones = cf.zones.get(params=params)
@@ -211,10 +187,6 @@ def main():
     zone_id = zone['id']
 
     do_dns_update2(cf, zone_name, zone_id, dns_name, ip_address, 'A')
-    #exit(0)
-
-# if __name__ == '__main__':
-#     main()
 
 import time
 

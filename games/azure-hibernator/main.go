@@ -6,7 +6,6 @@ import (
 	"os/exec"
 )
 
-// runScript executes the given bash script and returns the output or an error.
 func runScript(script string) (string, error) {
 	out, err := exec.Command("/bin/bash", "-c", script).Output()
 	if err != nil {
@@ -15,7 +14,6 @@ func runScript(script string) (string, error) {
 	return string(out), nil
 }
 
-// handleStart handles the start request.
 func handleStart(w http.ResponseWriter, r *http.Request) {
 	output, err := runScript("/scripts/start.sh")
 	if err != nil {
@@ -25,7 +23,6 @@ func handleStart(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "Start script output:\n%s", output)
 }
 
-// handleHibernate handles the hibernate request.
 func handleHibernate(w http.ResponseWriter, r *http.Request) {
 	output, err := runScript("/scripts/hibernate.sh")
 	if err != nil {
@@ -35,7 +32,6 @@ func handleHibernate(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "Hibernate script output:\n%s", output)
 }
 
-// handleStatus handles the status request.
 func handleStatus(w http.ResponseWriter, r *http.Request) {
 	output, err := runScript("/scripts/status.sh")
 	if err != nil {
