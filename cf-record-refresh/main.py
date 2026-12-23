@@ -14,7 +14,7 @@ datefmt='%Y-%m-%d %H:%M:%S')
 sys.path.insert(0, os.path.abspath('..'))
 
 DOMAIN = os.environ['CF_DOMAIN']
-SCHEDULE_MINUTES = int(os.environ['SCHEDULE_MINUTES']) or 5
+SCHEDULE_MINUTES = int(os.environ.get('SCHEDULE_MINUTES') or 0) or 5
 RECORDS = os.environ['CF_RECORDS'].split(',')
 DNS_NAMES = [record + '.' + DOMAIN for record in RECORDS]
 
