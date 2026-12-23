@@ -71,7 +71,7 @@ IFS=';' read -ra passwordsArr <<< "${passwords}"
 
 function execCurl() {
   echo "Run request: ${1} - ${2}"
-  local statusCode=$(curl -k --write-out '%{http_code}' --anyauth --user ${3} --silent --output /dev/null -X "${1}" "${2}")
+  local statusCode=$(curl --write-out '%{http_code}' --anyauth --user ${3} --silent --output /dev/null -X "${1}" "${2}")
   echo "Response - Status-Code: ${statusCode}"
   if [[ "${statusCode}" -ne "${4}" ]] ; then
      echo "ERROR: Wrong Status-Code - Expected: ${4}"
