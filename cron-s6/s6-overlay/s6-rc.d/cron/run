@@ -1,6 +1,5 @@
 #!/command/with-contenv sh
 env >> /etc/environment
-#fdmove 2 1
 sleep 1
 exec 2>&1
 cron

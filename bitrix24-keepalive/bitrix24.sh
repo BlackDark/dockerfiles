@@ -2,7 +2,6 @@
 # MODIFIED FROM HERE: https://github.com/farOverNinethousand/networkDriveChecker
 
 
-#===================================================================
 # Use this script to avoid deletion of the account due to inactivity.
 # It creates a directory with a random name on Bitrix24.Drive and deletes it immediately.
 #
@@ -15,11 +14,11 @@
 # the Bitrix24 instance will be deleted. Please note – this does not affect Bitrix24 paid plans subscribers.
 #
 # REQUIREMENTS:
-# curl / base64 / uuidgen
+# curl / uuidgen
 #
 # RUN:
-# chmod +x ./bitrix24-account-avoid-inactivity-deletion.sh
-# ./bitrix24-account-avoid-inactivity-deletion.sh
+# chmod +x ./bitrix24.sh
+# ./bitrix24.sh
 #
 #
 #    ::::::::::::::: www.blogging-it.com :::::::::::::::
@@ -53,38 +52,23 @@
 #    
 #    ::::::::::::::: www.blogging-it.com :::::::::::::::
 #
-#===================================================================
 
 
-#===================================================================
-# SETTINGS
-#===================================================================
-#users='abc@def.com'   # Bitrix24 account - user/email with administrator rights - separated by semicolon (s1@ex.com;s2@ex.com;.....)
-#passwords='abcdef' # Bitrix24 account - password - separated by semicolon (1234567;987654;.....)
-#accounts='b24-xxxxx' # default names or custom bitrix24 - separated by semicolon (b24-xxxxxx;b24-xxxxxx;.....)
+# DOCKER_USER, DOCKER_PASS and DOCKER_ACCOUNT are semicolon-separated lists, paired by position.
 users="$DOCKER_USER"
 passwords="$DOCKER_PASS"
 accounts="$DOCKER_ACCOUNT"
 domain='bitrix24.de' # domain with zone
 dirName="tmp_webdav-check-$(uuidgen)" # name of the directory
 
+exitCode=0
+declare -a accountsArr=
+declare -a usersArr=
+declare -a passwordsArr=
+IFS=';' read -ra accountsArr <<< "${accounts}"
+IFS=';' read -ra usersArr <<< "${users}"
+IFS=';' read -ra passwordsArr <<< "${passwords}"
 
-#===================================================================
-# PREPARE
-#===================================================================
-exitCode=0 # the default exit code, if no error occurs
-#basicAuth=$(echo -ne "${user}:${password}" | base64) # convert auth string to base64 string
-declare -a accountsArr= # define variable
-declare -a usersArr= # define variable
-declare -a passwordsArr= # define variable
-IFS=';' read -ra accountsArr <<< "${accounts}" # parse string to array
-IFS=';' read -ra usersArr <<< "${users}" # parse string to array
-IFS=';' read -ra passwordsArr <<< "${passwords}" # parse string to array
-
-
-#===================================================================
-# EXECUTE CURL
-#===================================================================
 function execCurl() {
   echo "Run request: ${1} - ${2}"
   local statusCode=$(curl --write-out '%{http_code}' --anyauth --user ${3} --silent --output /dev/null -X "${1}" "${2}")
@@ -121,10 +105,6 @@ function processBitrix() {
   execCurl "DELETE" "${webDavURL}" "${basicAuth}" 204
 }
 
-
-#===================================================================
-# MAIN
-#===================================================================
 date
 
 for i in "${!accountsArr[@]}"; do

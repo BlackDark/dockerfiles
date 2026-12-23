@@ -9,5 +9,3 @@ export VM_NAME=xx
 
 az login --service-principal -u $APP_ID -p $SECRET --tenant $TENANT_ID -o none
 
-
-# az vm start --resource-group $VM_RG --name $VM_NAME
