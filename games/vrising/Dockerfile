@@ -1,5 +1,5 @@
 # no arm builds
-FROM steamcmd/steamcmd:ubuntu-22@sha256:f6de0eaf4b4ad6e05036fde0810a3a0d058f69e1c217e5b9b4ccebb7ba31a452
+FROM steamcmd/steamcmd:ubuntu-22@sha256:3c8b722216fa61257becadfa6951acb0ed68b6cc639e16b89f3a83384d867b3b
 LABEL maintainer="Tim Chaubet"
 VOLUME ["/mnt/vrising/server", "/mnt/vrising/persistentdata"]
 
